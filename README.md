@@ -31,6 +31,8 @@ Le même gabarit produit `public/index.html` (français) et `public/en/index.htm
 
 Le gabarit déclare les liens `hreflang` (fr, en, x-default) et le sitemap liste les deux pages. Un marqueur `{{cle}}` absent du fichier de langue fait échouer le build. Modifier un texte de section implique de reporter le changement dans `src/sections/en/`. L'espace enseignant et les mentions légales restent en français.
 
+Langue servie à l'accueil : l'Edge Function `netlify/edge-functions/langue.js` redirige `/` vers `/en/` (302) quand la première langue du navigateur est l'anglais. Le cookie `lang`, posé par le lien FR / EN (`public/js/nav.js`), prime sur la langue du navigateur. Sans en-tête `Accept-Language` (robots d'indexation), le français est servi.
+
 ## Distribution / lancement local
 
 ```bash
