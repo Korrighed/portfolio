@@ -1,13 +1,19 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const templatePath = join(root, 'src', 'index.template.html');
 const sectionsDir = join(root, 'src', 'sections');
-const outPath = join(root, 'public', 'index.html');
-const faqPath = join(root, 'src', 'data', 'faq.json');
 const sitemapPath = join(root, 'public', 'sitemap.xml');
+
+// Une page par langue. Le francais est la langue par defaut (racine du site).
+// Sections : src/sections/<lang>/<fichier> si present, sinon src/sections/<fichier>.
+// Textes du gabarit : src/i18n/<lang>.json, marqueurs {{cle}}. FAQ : src/data/faq.<lang>.json.
+export const LANGS = [
+  { code: 'fr', out: join(root, 'public', 'index.html') },
+  { code: 'en', out: join(root, 'public', 'en', 'index.html') },
+];
 const robotsPath = join(root, 'public', 'robots.txt');
 
 // Domaine du site : variable SITE_URL (variables Netlify) ; domaine Netlify par defaut, sans barre finale.
@@ -57,7 +63,7 @@ export function renderFaqJsonLd(items) {
 }
 
 export function renderSitemap(siteUrl) {
-  const pages = ['/', '/mentions-legales.html'];
+  const pages = ['/', '/en/', '/mentions-legales.html'];
   const urls = pages.map((page) => `  <url><loc>${siteUrl}${page}</loc></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -69,29 +75,43 @@ export function renderRobots(siteUrl) {
 // Marqueurs <!-- faq:xxx --> : chacun doit exister dans les sources, une seule fois.
 const faqSlots = { tabs: renderFaqTabs, panels: renderFaqPanels, jsonld: renderFaqJsonLd };
 
-export function buildIndex() {
-  const template = toLf(readFileSync(templatePath, 'utf8'));
-  const faq = JSON.parse(readFileSync(faqPath, 'utf8'));
+const readSection = (lang, file) => {
+  const localized = join(sectionsDir, lang, file);
+  return toLf(readFileSync(existsSync(localized) ? localized : join(sectionsDir, file), 'utf8')).trimEnd();
+};
+
+export function renderPage(template, lang) {
+  const strings = JSON.parse(readFileSync(join(root, 'src', 'i18n', `${lang}.json`), 'utf8'));
+  const faq = JSON.parse(readFileSync(join(root, 'src', 'data', `faq.${lang}.json`), 'utf8'));
   const seen = new Set();
 
   const html = template
-    .replace(/<!-- include:(.+?) -->/g, (_match, file) =>
-      toLf(readFileSync(join(sectionsDir, file.trim()), 'utf8')).trimEnd(),
-    )
+    .replace(/<!-- include:(.+?) -->/g, (_match, file) => readSection(lang, file.trim()))
     .replace(/<!-- faq:(\w+) -->/g, (_match, key) => {
       if (!faqSlots[key]) throw new Error(`Marqueur inconnu : faq:${key}`);
       seen.add(key);
       return faqSlots[key](faq);
     })
+    .replace(/\{\{(\w+)\}\}/g, (_match, key) => {
+      if (!(key in strings)) throw new Error(`Texte absent de src/i18n/${lang}.json : ${key}`);
+      return escapeHtml(strings[key]);
+    })
     .replace(/%SITE_URL%/g, SITE_URL);
 
   const missing = Object.keys(faqSlots).filter((key) => !seen.has(key));
   if (missing.length > 0) throw new Error(`Marqueur absent des sources : ${missing.map((key) => 'faq:' + key).join(', ')}`);
+  return html;
+}
 
-  writeFileSync(outPath, html);
+export function buildIndex() {
+  const template = toLf(readFileSync(templatePath, 'utf8'));
+  for (const { code, out } of LANGS) {
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, renderPage(template, code));
+  }
   writeFileSync(sitemapPath, renderSitemap(SITE_URL));
   writeFileSync(robotsPath, renderRobots(SITE_URL));
-  return outPath;
+  return LANGS.map(({ out }) => out);
 }
 
 // Usage CLI (npm run build / predev) : execute uniquement si le fichier est
@@ -99,5 +119,5 @@ export function buildIndex() {
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   buildIndex();
-  console.log('public/index.html, sitemap.xml et robots.txt generes depuis src/');
+  console.log('public/index.html, public/en/index.html, sitemap.xml et robots.txt generes depuis src/');
 }
