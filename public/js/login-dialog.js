@@ -2,6 +2,20 @@
 // Sans JavaScript, le lien mene a /login.html (page de repli).
 const dialog = document.querySelector('#login-dialog');
 
+// Messages selon la langue de la page (<html lang>).
+const messages =
+  document.documentElement.lang === 'en'
+    ? {
+        tooMany: 'Too many attempts. Try again in a few minutes.',
+        wrongCode: 'Incorrect code.',
+        failed: 'Sign-in failed, please try again.',
+      }
+    : {
+        tooMany: 'Trop de tentatives. Réessayez dans quelques minutes.',
+        wrongCode: 'Code incorrect.',
+        failed: 'Connexion impossible, réessayez.',
+      };
+
 if (dialog && typeof dialog.showModal === 'function') {
   const form = dialog.querySelector('form');
   const input = dialog.querySelector('#login-code');
@@ -45,11 +59,9 @@ if (dialog && typeof dialog.showModal === 'function') {
         return;
       }
       error.textContent =
-        new URL(response.url).searchParams.get('error') === '2'
-          ? 'Trop de tentatives. Réessayez dans quelques minutes.'
-          : 'Code incorrect.';
+        new URL(response.url).searchParams.get('error') === '2' ? messages.tooMany : messages.wrongCode;
     } catch {
-      error.textContent = 'Connexion impossible, réessayez.';
+      error.textContent = messages.failed;
     }
     error.hidden = false;
     submit.disabled = false;

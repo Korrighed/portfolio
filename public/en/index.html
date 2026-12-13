@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<!-- GENERE depuis src/index.template.html + src/sections/*.html par scripts/build-index.js. Ne pas editer directement, relancer npm run build. -->
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alex, full stack application developer | Portfolio</title>
+  <meta name="description" content="Portfolio of Alex, full stack application developer: projects, profile and answers to frequently asked questions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:title" content="Alex, full stack application developer" />
+  <meta property="og:description" content="Portfolio of Alex, full stack application developer: projects, profile and answers to frequently asked questions." />
+  <meta property="og:site_name" content="korrighed.dev" />
+  <meta property="og:url" content="https://kaporfolio.netlify.app/en/" />
+  <meta property="og:image" content="https://kaporfolio.netlify.app/img/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Alex, full stack developer: animated dots on a dark background, “Application builder”" />
+  <link rel="canonical" href="https://kaporfolio.netlify.app/en/" />
+  <link rel="alternate" hreflang="fr" href="https://kaporfolio.netlify.app/" />
+  <link rel="alternate" hreflang="en" href="https://kaporfolio.netlify.app/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://kaporfolio.netlify.app/" />
+  <meta name="theme-color" content="#f0f4ef" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of developer am I?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I can work on both the front end and the back end, with a clear preference for application logic and the back end. My goal is always to turn business rules and needs into a tool that makes everyday work easier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I work in a team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I am a full stack developer. I have worked in teams on several projects, and I also took charge of the infrastructure for some of them. I use Git Flow and GitLab every day to make teamwork easier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I work with distributed architectures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. At work, I use REST APIs and containerised services. I also studied SOAP during my degree, with hands-on labs, but I have not yet applied it at work. MCP (Model Context Protocol) is a skill I am currently developing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I use AI to code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, mainly Claude Code. I put particular effort into the groundwork: choosing the technology and pinning down the need, through documents such as PRDs and TRDs, to frame development with these new tools as well as possible. I also try to make the most of agents by spreading them across several tasks and workflows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I follow and create a visual identity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Creating a visual identity from scratch is not where I excel: I can do it, without being an expert. Following an existing identity, on the other hand, is no problem at all, whether it is a style guide, a Figma mock-up or a component library such as Ant Design. Before coding, I also frame the visuals in writing: this portfolio started from a design brief (grid, palette, typography)."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/nav.css" />
+  <link rel="stylesheet" href="/css/hero.css" />
+  <link rel="stylesheet" href="/css/projets.css" />
+  <link rel="stylesheet" href="/css/faq.css" />
+  <link rel="stylesheet" href="/css/footer.css" />
+  <link rel="stylesheet" href="/css/login-dialog.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/en/" aria-label="korrighed.dev, home">
+        <img class="nav__logo" src="/img/logo/logo-ka-intro.svg" alt="" width="43" height="40">
+        <span>korrighed.dev</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false"
+        aria-label="Open the menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="nav-menu" class="nav__menu">
+        <ul>
+          <li><a href="#projets">Projects</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a class="nav__lang" href="/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>
+          <li><a class="nav__github" href="https://github.com/Korrighed" target="_blank" rel="noopener" aria-label="GitHub /Korrighed"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>/Korrighed</a></li>
+          <li><a class="private-link" href="/login.html"><img class="private-link__logo" src="/img/logo/LogoIUT.png" alt="" width="375" height="181">Teacher area</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-blocks">
+      <div class="hero-block hero-block-1 hero-pos-desktop-1 hero-pos-mobile-1">
+        <span class="hero-block__portfolio">
+          <span class="hero-block__name">Alex</span>
+          <span class="hero-block__role">Full stack developer</span>
+        </span>
+      </div>
+      <div class="hero-block hero-block-2 hero-pos-desktop-2 hero-pos-mobile-2">
+        <span class="hero-block__subtitle">Application builder</span>
+      </div>
+    </div>
+    <a href="#projets" aria-label="Go to projects" class="hero__scroll">
+      <span class="hero__scroll-label">Projects</span>
+      <span class="hero__scroll-line"></span>
+    </a>
+  </section>
+
+  <section id="projets" aria-label="Projects">
+    <script src="/js/js-flag.js"></script>
+    <canvas id="projets-bg" class="projets-bg" aria-hidden="true"></canvas>
+
+    <section class="project" id="projet-1" aria-labelledby="projet-1-titre" data-short="Twitch showcase">
+      <div class="project__stage">
+        <div class="project__grid">
+          <div class="project__head">
+            <div class="step project__title" data-step="1" data-mstep="2">
+              <h2 class="project__name" id="projet-1-titre">Twitch creator showcase</h2>
+              <p class="project__sub">Secret management with Netlify</p>
+            </div>
+            <div class="step tags" data-step="2">
+              <span class="tag"><img class="tag__icon" src="/img/tech/vite.svg" alt="" width="14" height="14">Vite</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/javascript.svg" alt="" width="14" height="14">Vanilla JS</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/netlify.svg" alt="" width="14" height="14">Netlify Functions</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/twitch.svg" alt="" width="14" height="14">API Twitch Helix</span>
+            </div>
+            <p class="step project__synopsis" data-step="3" data-until="4">Personal project. A showcase site designed to be modular: the theme relies on CSS variables (<code>:root</code>) to fit any context, with a live / offline status and a banner that update themselves, with no manual intervention.</p>
+          </div>
+          <div class="step project__shot" data-step="2" data-mstep="1">
+            <div class="frame">
+              <div class="frame__bar"><a href="https://yozoravtfan.netlify.app/" target="_blank" rel="noopener">yozoravtfan.netlify.app ↗</a><button type="button" class="frame__toggle" hidden>Pause</button></div>
+              <figure class="frame__shot"><video class="frame__video" muted loop playsinline preload="none" poster="/img/projets/twitch.jpg" width="1280" height="720" aria-label="Animated preview of the Twitch showcase: home, menu, status and schedule, clips and latest VOD, social links."><source src="/video/twitch.mp4" type="video/mp4"></video></figure>
+            </div>
+          </div>
+          <ul class="step project__facts project__facts--4" data-step="4">
+            <li>Theme fully driven by <code>:root</code> CSS variables: customisable without touching the rest of the code.</li>
+            <li>Live / offline status refreshed every 3 minutes.</li>
+            <li>Twitch developer API key secured in Netlify Functions, never exposed to the client.</li>
+            <li>Local environment that mirrors production: Vite and Netlify Functions run side by side.</li>
+          </ul>
+          <div class="step project__foot" data-step="5">
+            <p class="project__links">
+              <a href="https://yozoravtfan.netlify.app/" target="_blank" rel="noopener">Site ↗</a>
+              <a href="https://github.com/Korrighed/Yozora_Site" target="_blank" rel="noopener">GitHub ↗</a>
+            </p>
+          </div>
+        </div>
+        <span class="project__cue" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="project" id="projet-2" aria-labelledby="projet-2-titre" data-short="GW2 Compagnon">
+      <div class="project__stage">
+        <div class="project__grid">
+          <div class="project__head">
+            <div class="step project__title" data-step="1" data-mstep="2">
+              <h2 class="project__name" id="projet-2-titre">GW2 Compagnon</h2>
+              <p class="project__sub">Lazy loading and API data processing</p>
+            </div>
+            <div class="step tags" data-step="2">
+              <span class="tag"><img class="tag__icon" src="/img/tech/vue.svg" alt="" width="14" height="14">Vue 3</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/pinia.svg" alt="" width="14" height="14">Pinia</span>
+              <span class="tag">AG Grid</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/vite.svg" alt="" width="14" height="14">Vite</span>
+            </div>
+            <p class="step project__synopsis" data-step="3" data-until="4">Personal project. Tired of switching characters in game to check each inventory: the app gathers account information through the official Guild Wars 2 API, read-only.</p>
+          </div>
+          <div class="step project__shot" data-step="2" data-mstep="1">
+            <div class="frame">
+              <div class="frame__bar"><a href="https://korrighed.github.io/Gw2_Compagnon_app/" target="_blank" rel="noopener">korrighed.github.io/Gw2_Compagnon_app ↗</a><button type="button" class="frame__toggle" hidden>Pause</button></div>
+              <figure class="frame__shot"><video class="frame__video" muted loop playsinline preload="none" poster="/img/projets/gw2.jpg" width="1280" height="720" aria-label="Animated preview of GW2 Compagnon: entering the key, choosing a character, inventory and item details."><source src="/video/gw2.mp4" type="video/mp4"></video></figure>
+            </div>
+          </div>
+          <ul class="step project__facts" data-step="4">
+            <li>Authentication with a read-only ArenaNet API key: no write access to the account.</li>
+            <li>Currently shows character names and inventory contents in sortable tables (AG Grid).</li>
+            <li>Scope deliberately limited during the learning phase, designed to grow.</li>
+          </ul>
+          <div class="step project__foot" data-step="5">
+            <p class="project__links">
+              <a href="https://korrighed.github.io/Gw2_Compagnon_app/" target="_blank" rel="noopener">Site ↗</a>
+              <a href="https://github.com/Korrighed/Gw2_Compagnon_app" target="_blank" rel="noopener">GitHub ↗</a>
+            </p>
+          </div>
+        </div>
+        <span class="project__cue" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="project" id="projet-3" aria-labelledby="projet-3-titre" data-short="Hyperloop NC">
+      <div class="project__stage">
+        <div class="project__grid">
+          <div class="project__head">
+            <div class="step project__title" data-step="1" data-mstep="2">
+              <h2 class="project__name" id="projet-3-titre">Hyperloop NC</h2>
+              <p class="project__sub">Angular</p>
+            </div>
+            <div class="step tags" data-step="2">
+              <span class="tag"><img class="tag__icon" src="/img/tech/angular.svg" alt="" width="14" height="14">Angular 21</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/typescript.svg" alt="" width="14" height="14">TypeScript</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/vitest.svg" alt="" width="14" height="14">Vitest</span>
+            </div>
+            <p class="step project__synopsis" data-step="3" data-until="4">Personal project. Angular exercise: designing a fictional transport network end to end (routing, forms, fare calculation, translation) with no back end, only client-side JSON data.</p>
+          </div>
+          <div class="step project__shot" data-step="2" data-mstep="1">
+            <div class="frame">
+              <div class="frame__bar"><a href="https://hyperloop-nc.netlify.app/" target="_blank" rel="noopener">hyperloop-nc.netlify.app ↗</a><button type="button" class="frame__toggle" hidden>Pause</button></div>
+              <figure class="frame__shot"><video class="frame__video" muted loop playsinline preload="none" poster="/img/projets/hyperloop.jpg" width="1280" height="720" aria-label="Animated preview of Hyperloop NC: network map, station selection, travel classes."><source src="/video/hyperloop.mp4" type="video/mp4"></video></figure>
+            </div>
+          </div>
+          <ul class="step project__facts project__facts--4" data-step="4">
+            <li>13 stations, 2 lines, per-kilometre fare calculated client-side (Haversine + 10%), no database.</li>
+            <li>Trilingual FR / EN / JA with <code>@angular/localize</code>: one build and one dev port per language (4200 / 4201 / 4202).</li>
+            <li>Tooled i18n extraction (<code>extract-i18n</code>) and one XLF translation file per language.</li>
+            <li>Vitest unit tests, strict TypeScript.</li>
+          </ul>
+          <div class="step project__foot" data-step="5">
+            <p class="project__links">
+              <a href="https://hyperloop-nc.netlify.app/" target="_blank" rel="noopener">Site ↗</a>
+              <a href="https://github.com/Korrighed/hyperloopNc" target="_blank" rel="noopener">GitHub ↗</a>
+            </p>
+          </div>
+        </div>
+        <span class="project__cue" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="project" id="projet-4" aria-labelledby="projet-4-titre" data-short="Dice Roller">
+      <div class="project__stage">
+        <div class="project__grid">
+          <div class="project__head">
+            <div class="step project__title" data-step="1" data-mstep="2">
+              <h2 class="project__name" id="projet-4-titre">Dice Roller</h2>
+              <p class="project__sub">Three.js and 3D animation in the browser</p>
+            </div>
+            <div class="step tags" data-step="2">
+              <span class="tag"><img class="tag__icon" src="/img/tech/react.svg" alt="" width="14" height="14">React 19</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/typescript.svg" alt="" width="14" height="14">TypeScript</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/threejs.svg" alt="" width="14" height="14">Three.js</span>
+              <span class="tag">React Three Fiber</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/vite.svg" alt="" width="14" height="14">Vite</span>
+            </div>
+            <p class="step project__synopsis" data-step="3" data-until="4">Personal project. Classic digital dice rollers just give an abstract random number: this one simulates a real physical roll in 3D, detecting which face lands on top.</p>
+          </div>
+          <div class="step project__shot" data-step="2" data-mstep="1">
+            <div class="frame">
+              <div class="frame__bar"><a href="https://lance-des.netlify.app/" target="_blank" rel="noopener">lance-des.netlify.app ↗</a><button type="button" class="frame__toggle" hidden>Pause</button></div>
+              <figure class="frame__shot"><video class="frame__video" muted loop playsinline preload="none" poster="/img/projets/dice.jpg" width="1280" height="720" aria-label="Animated preview of the Dice Roller: adding dice, 3D roll, roll history."><source src="/video/dice.mp4" type="video/mp4"></video></figure>
+            </div>
+          </div>
+          <ul class="step project__facts project__facts--4" data-step="4">
+            <li>Polyhedral dice D4, D6, D8, D10, D12, D20 and D100 animated with real-time physics.</li>
+            <li>Face-up detection: identifies which face lands on top.</li>
+            <li>Roll modifiers and roll history stored locally.</li>
+            <li>Declarative 3D architecture (React Three Fiber) rather than imperative Three.js.</li>
+          </ul>
+          <div class="step project__foot" data-step="5">
+            <p class="project__links">
+              <a href="https://lance-des.netlify.app/" target="_blank" rel="noopener">Site ↗</a>
+              <a href="https://github.com/Korrighed/dice-roller" target="_blank" rel="noopener">GitHub ↗</a>
+            </p>
+          </div>
+        </div>
+        <span class="project__cue" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="project" id="projet-5" aria-labelledby="projet-5-titre" data-short="Safe Campus">
+      <div class="project__stage">
+        <div class="project__grid">
+          <div class="project__head">
+            <div class="step project__title" data-step="1" data-mstep="2">
+              <h2 class="project__name" id="projet-5-titre">Safe Campus</h2>
+              <p class="project__sub">Dockerisation and CI/CD pipeline</p>
+            </div>
+            <div class="step tags" data-step="2">
+              <span class="tag"><img class="tag__icon" src="/img/tech/docker.svg" alt="" width="14" height="14">Docker Compose</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/laravel.svg" alt="" width="14" height="14">PHP 8.4 / Laravel</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/filament.svg" alt="" width="14" height="14">Filament</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/nuxt.svg" alt="" width="14" height="14">Nuxt 4</span>
+              <span class="tag"><img class="tag__icon" src="/img/tech/postgresql.svg" alt="" width="14" height="14">PostgreSQL 17</span>
+            </div>
+            <p class="step project__synopsis" data-step="3" data-until="4">Group project (SAE501). My scope, built on my own: a Laravel API and Filament admin panel connected to a Nuxt front end, with a Docker environment that starts with a single command on any machine.</p>
+          </div>
+          <div class="step project__shot" data-step="2" data-mstep="1">
+            <div class="frame">
+              <div class="frame__bar"><a href="https://github.com/Korrighed/safe-campus-front" target="_blank" rel="noopener">github.com/Korrighed/safe-campus-front ↗</a><button type="button" class="frame__toggle" hidden>Pause</button></div>
+              <figure class="frame__shot"><video class="frame__video" muted loop playsinline preload="none" poster="/img/projets/safecampus.jpg" width="1280" height="720" aria-label="Animated preview of Safe Campus: home, Addictions section, Alcohol page."><source src="/video/safecampus.mp4" type="video/mp4"></video></figure>
+            </div>
+          </div>
+          <ul class="step project__facts" data-step="4">
+            <li>Back end and front end in independent Docker stacks (one <code>docker-compose.yml</code> per repository), linked by a shared network for SSR communication.</li>
+            <li>Custom PHP 8.4 image: <code>pdo_pgsql</code>, gd, intl, zip, and Xdebug for step-by-step debugging.</li>
+            <li>Multi-stage front-end build: only <code>.output/</code> ends up in the production image, with no <code>node_modules</code> and no sources.</li>
+          </ul>
+          <div class="step project__foot" data-step="5">
+            <p class="project__links">
+              <a href="https://github.com/Korrighed/safe-campus-front" target="_blank" rel="noopener">Front ↗</a>
+              <a href="https://github.com/Korrighed/safe-campus-back" target="_blank" rel="noopener">Back ↗</a>
+            </p>
+          </div>
+        </div>
+        <span class="project__cue" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- Project menu: fixed on the left from 48rem, side sheet below. -->
+    <nav class="projets-nav" aria-label="Project navigation">
+      <ul>
+        <li class="projets-nav__top"><a class="projets-nav__link" href="#hero" data-goto="hero">Home</a></li>
+        <li><a class="projets-nav__link" href="#projet-1" data-goto="0">Twitch showcase</a></li>
+        <li><a class="projets-nav__link" href="#projet-2" data-goto="1">GW2 Compagnon</a></li>
+        <li><a class="projets-nav__link" href="#projet-3" data-goto="2">Hyperloop NC</a></li>
+        <li><a class="projets-nav__link" href="#projet-4" data-goto="3">Dice Roller</a></li>
+        <li><a class="projets-nav__link" href="#projet-5" data-goto="4">Safe Campus</a></li>
+        <li class="projets-nav__cta"><a class="projets-nav__link" href="#faq" data-goto="faq">QA</a></li>
+      </ul>
+    </nav>
+
+    <div class="projets-bar">
+      <p class="projets-bar__label"><b>Projects</b><span class="projets-bar__name" id="projets-bar-name"></span></p>
+      <button class="projets-bar__menu" type="button" aria-label="Open the project list" aria-expanded="false" aria-controls="projets-sheet"><span class="projets-bar__bars"></span></button>
+    </div>
+
+    <div class="projets-scrim"></div>
+    <aside class="projets-sheet" id="projets-sheet" role="dialog" aria-modal="true" aria-label="Projects">
+      <div class="projets-sheet__head">
+        <p class="projets-sheet__title">Projects</p>
+        <button class="projets-sheet__close" type="button" aria-label="Close the list">×</button>
+      </div>
+      <nav aria-label="Projects">
+        <ul>
+          <li class="projets-nav__top"><a class="projets-nav__link" href="#hero" data-goto="hero">Home</a></li>
+          <li><a class="projets-nav__link" href="#projet-1" data-goto="0">Twitch showcase</a></li>
+          <li><a class="projets-nav__link" href="#projet-2" data-goto="1">GW2 Compagnon</a></li>
+          <li><a class="projets-nav__link" href="#projet-3" data-goto="2">Hyperloop NC</a></li>
+          <li><a class="projets-nav__link" href="#projet-4" data-goto="3">Dice Roller</a></li>
+          <li><a class="projets-nav__link" href="#projet-5" data-goto="4">Safe Campus</a></li>
+          <li class="projets-nav__cta"><a class="projets-nav__link" href="#faq" data-goto="faq">QA</a></li>
+          <li><a class="projets-nav__link" href="/login.html">Teacher area</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="section-divider">
+      <div class="section-divider__inner">
+        <div class="section-divider__line" aria-hidden="true">
+          <span class="section-divider__marker"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq__scene">
+      <canvas class="faq__bg" aria-hidden="true"></canvas>
+
+      <div class="faq__stage">
+        <header class="faq__head">
+          <span class="text-eyebrow">02 — Questions</span>
+          <h2 id="faq-title" class="faq__title">Frequently asked questions</h2>
+        </header>
+
+        <div class="faq__tabs">
+        <button class="faq__tab" type="button"><span class="faq__num" aria-hidden="true">01</span><span class="faq__label">What kind of developer am I?</span></button>
+        <button class="faq__tab" type="button"><span class="faq__num" aria-hidden="true">02</span><span class="faq__label">Can I work in a team?</span></button>
+        <button class="faq__tab" type="button"><span class="faq__num" aria-hidden="true">03</span><span class="faq__label">Do I work with distributed architectures?</span></button>
+        <button class="faq__tab" type="button"><span class="faq__num" aria-hidden="true">04</span><span class="faq__label">Do I use AI to code?</span></button>
+        <button class="faq__tab" type="button"><span class="faq__num" aria-hidden="true">05</span><span class="faq__label">Can I follow and create a visual identity?</span></button>
+        </div>
+
+        <div class="faq__plate">
+          <div class="faq__panels">
+          <article class="faq__panel" id="faq-panel-1">
+            <p class="faq__count" aria-hidden="true">01 / 05</p>
+            <h3 class="faq__q">What kind of developer am I?</h3>
+            <p class="faq__a">I can work on both the front end and the back end, with a clear preference for application logic and the back end. My goal is always to turn business rules and needs into a tool that makes everyday work easier.</p>
+          </article>
+          <article class="faq__panel" id="faq-panel-2">
+            <p class="faq__count" aria-hidden="true">02 / 05</p>
+            <h3 class="faq__q">Can I work in a team?</h3>
+            <p class="faq__a">Yes. I am a full stack developer. I have worked in teams on several projects, and I also took charge of the infrastructure for some of them. I use Git Flow and GitLab every day to make teamwork easier.</p>
+          </article>
+          <article class="faq__panel" id="faq-panel-3">
+            <p class="faq__count" aria-hidden="true">03 / 05</p>
+            <h3 class="faq__q">Do I work with distributed architectures?</h3>
+            <p class="faq__a">Yes. At work, I use REST APIs and containerised services. I also studied SOAP during my degree, with hands-on labs, but I have not yet applied it at work. MCP (Model Context Protocol) is a skill I am currently developing.</p>
+          </article>
+          <article class="faq__panel" id="faq-panel-4">
+            <p class="faq__count" aria-hidden="true">04 / 05</p>
+            <h3 class="faq__q">Do I use AI to code?</h3>
+            <p class="faq__a">Yes, mainly Claude Code. I put particular effort into the groundwork: choosing the technology and pinning down the need, through documents such as PRDs and TRDs, to frame development with these new tools as well as possible. I also try to make the most of agents by spreading them across several tasks and workflows.</p>
+          </article>
+          <article class="faq__panel" id="faq-panel-5">
+            <p class="faq__count" aria-hidden="true">05 / 05</p>
+            <h3 class="faq__q">Can I follow and create a visual identity?</h3>
+            <p class="faq__a">Creating a visual identity from scratch is not where I excel: I can do it, without being an expert. Following an existing identity, on the other hand, is no problem at all, whether it is a style guide, a Figma mock-up or a component library such as Ant Design. Before coding, I also frame the visuals in writing: this portfolio started from a design brief (grid, palette, typography).</p>
+          </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Alex Portfolio</span>
+      <div class="site-footer__links">
+        <a href="https://github.com/Korrighed">GitHub</a>
+        <a href="/mentions-legales.html">Legal notice (FR)</a>
+        <a class="private-link" href="/login.html"><img class="private-link__logo" src="/img/logo/LogoIUT.png" alt="" width="375" height="181">Teacher area</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="login-dialog" class="login" aria-labelledby="login-title">
+    <form class="login__form" method="post" action="/api/login">
+      <button class="login__close" type="button" aria-label="Close" data-login-close><span aria-hidden="true">×</span></button>
+      <span class="login__iut"><img src="/img/logo/LogoIUT.png" alt="IUT, University of New Caledonia" width="375" height="181" /></span>
+      <span class="text-eyebrow">Teacher area</span>
+      <h2 id="login-title" class="login__title">Sign in</h2>
+      <p class="login__error" id="login-error" role="alert" hidden>Incorrect code.</p>
+      <label class="login__label" for="login-code">Access code</label>
+      <input class="login__input" type="password" id="login-code" name="code" required autocomplete="current-password" />
+      <button class="login__submit" type="submit">Sign in</button>
+    </form>
+  </dialog>
+
+  <script src="/js/nav.js"></script>
+
+  <script type="module" src="/js/projets-scroll.js"></script>
+
+  <script type="module" src="/js/faq.js"></script>
+
+  <script type="module" src="/js/faq-ripple.js"></script>
+
+  <script type="module" src="/js/login-dialog.js"></script>
+
+  <script src="/vendor/three.min.js"></script>
+  <script src="/vendor/vanta.dots.min.js"></script>
+  <script src="/js/hero-vanta.js"></script>
+</body>
+
+</html>
