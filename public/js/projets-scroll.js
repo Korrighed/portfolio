@@ -365,7 +365,7 @@ if (section && canvas) {
     });
   });
 
-  // « Espace enseignant » dans la vue laterale : on ferme la vue, login-dialog.js ouvre la fenetre de connexion.
+  // Lien sans data-goto dans la vue laterale (aucun pour l'instant) : on ferme la vue avant de suivre le lien.
   sheet.querySelectorAll('a:not([data-goto])').forEach((link) => {
     link.addEventListener('click', () => closeSheet({ restoreFocus: false }));
   });
