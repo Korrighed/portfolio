@@ -1,0 +1,22 @@
+[
+  {
+    "q": "What kind of developer am I?",
+    "a": "I can work on both the front end and the back end, with a clear preference for application logic and the back end. My goal is always to turn business rules and needs into a tool that makes everyday work easier."
+  },
+  {
+    "q": "Can I work in a team?",
+    "a": "Yes. I am a full stack developer. I have worked in teams on several projects, and I also took charge of the infrastructure for some of them. I use Git Flow and GitLab every day to make teamwork easier."
+  },
+  {
+    "q": "Do I work with distributed architectures?",
+    "a": "Yes. At work, I use REST APIs and containerised services. I also studied SOAP during my degree, with hands-on labs, but I have not yet applied it at work. MCP (Model Context Protocol) is a skill I am currently developing."
+  },
+  {
+    "q": "Do I use AI to code?",
+    "a": "Yes, mainly Claude Code. I put particular effort into the groundwork: choosing the technology and pinning down the need, through documents such as PRDs and TRDs, to frame development with these new tools as well as possible. I also try to make the most of agents by spreading them across several tasks and workflows."
+  },
+  {
+    "q": "Can I follow and create a visual identity?",
+    "a": "Creating a visual identity from scratch is not where I excel: I can do it, without being an expert. Following an existing identity, on the other hand, is no problem at all, whether it is a style guide, a Figma mock-up or a component library such as Ant Design. Before coding, I also frame the visuals in writing: this portfolio started from a design brief (grid, palette, typography)."
+  }
+]

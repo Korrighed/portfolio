@@ -18,6 +18,19 @@ Ne pas éditer `public/index.html` à la main (il porte un commentaire de rappel
 concernée dans `src/sections/`, puis régénérer avec `npm run build`. `npm run dev` régénère automatiquement
 avant de lancer `netlify dev` (hook `predev`).
 
+### Deux langues : français (`/`) et anglais (`/en/`)
+
+Le même gabarit produit `public/index.html` (français) et `public/en/index.html` (anglais) :
+
+| Source | Rôle |
+|---|---|
+| `src/sections/<fichier>.html` | Section en français (langue par défaut) |
+| `src/sections/en/<fichier>.html` | Version anglaise de la section ; si absente, la version française est reprise |
+| `src/i18n/<lang>.json` | Textes du gabarit (`title`, `description`, Open Graph, `lang`, `path`), marqueurs `{{cle}}` |
+| `src/data/faq.<lang>.json` | Questions fréquentes par langue (HTML et JSON-LD) |
+
+Le gabarit déclare les liens `hreflang` (fr, en, x-default) et le sitemap liste les deux pages. Un marqueur `{{cle}}` absent du fichier de langue fait échouer le build. Modifier un texte de section implique de reporter le changement dans `src/sections/en/`. L'espace enseignant et les mentions légales restent en français.
+
 ## Distribution / lancement local
 
 ```bash

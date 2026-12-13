@@ -221,7 +221,7 @@ if (section && canvas) {
       const run = inView && !document.hidden && index === active && isWanted(video);
       if (run && video.paused) video.play().catch(() => {});
       else if (!run && !video.paused) video.pause();
-      const label = isWanted(video) ? 'Pause' : 'Lecture';
+      const label = isWanted(video) ? 'Pause' : document.documentElement.lang === 'en' ? 'Play' : 'Lecture';
       if (toggles[index] && toggles[index].textContent !== label) toggles[index].textContent = label;
     });
   }

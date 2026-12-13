@@ -5,11 +5,11 @@
   },
   {
     "q": "Est-ce que je suis capable de travailler en équipe ?",
-    "a": "Oui. J'ai assuré la gestion de différents projets en tant que développeur junior, ainsi que l'infrastructure de certains d'entre eux. Je maîtrise des outils comme Git Flow et GitLab pour faciliter au mieux le travail en équipe."
+    "a": "Oui. Je suis développeur full stack. J'ai travaillé en équipe sur plusieurs projets, et j'ai aussi pris en charge l'infrastructure de certains d'entre eux. J'utilise Git Flow et GitLab au quotidien pour faciliter le travail collectif."
   },
   {
     "q": "Est-ce que je travaille en architecture distribuée ?",
-    "a": "Oui. Je sais m'adapter aux différentes technologies, qu'il s'agisse de SOAP ou de REST. Concernant le MCP (Model Context Protocol), c'est une compétence que je suis encore en train de développer."
+    "a": "Oui. En entreprise, je travaille avec des API REST et des services conteneurisés. J'ai aussi étudié SOAP en formation, avec des travaux pratiques, sans l'avoir encore appliqué en entreprise. Le MCP (Model Context Protocol) est une compétence que je développe en ce moment."
   },
   {
     "q": "Est-ce que j'utilise l'IA pour coder ?",
@@ -17,6 +17,6 @@
   },
   {
     "q": "Est-ce que je suis capable de respecter et de créer une identité visuelle ?",
-    "a": "Ce n'est pas mon domaine d'expertise. En revanche, je sais parfaitement créer ou respecter une identité visuelle propre et cohérente pour chaque projet."
+    "a": "Créer une identité visuelle de zéro n'est pas là où j'excelle : j'en suis capable, sans être expert. En revanche, suivre une identité existante ne me pose aucun problème, qu'il s'agisse d'une charte, d'une maquette Figma ou d'une bibliothèque de composants comme Ant Design. Avant de coder, je cadre aussi le visuel par écrit : ce portfolio part d'un design brief (grille, palette, typographie)."
   }
 ]
